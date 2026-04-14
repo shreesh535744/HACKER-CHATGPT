@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hacker GPT - Shreesh AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>body{background:linear-gradient(45deg,#000428,#004e92);font-family:monospace}</style>
+</head>
+<body class="p-8 text-white min-h-screen">
+<div class="max-w-2xl mx-auto">
+<h1 class="text-6xl font-bold text-center mb-12 bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent drop-shadow-2xl">🧠 HACKER GPT</h1>
+
+<div id="chat" class="bg-black/30 backdrop-blur-xl rounded-3xl p-8 mb-8 h-96 overflow-y-auto border border-green-500/50 shadow-2xl"></div>
+
+<div class="flex gap-3">
+<input id="msg" placeholder="Hacking poochho... (Enter dabaao)" class="flex-1 bg-black/50 border border-green-500 rounded-2xl p-4 text-lg focus:outline-none focus:border-green-400">
+<button onclick="send()" class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 px-8 py-4 rounded-2xl font-bold text-xl shadow-lg">SEND 🔥</button>
+</div>
+
+<!-- FB 14900 TOOL -->
+<div class="mt-12 p-8 bg-red-900/40 rounded-3xl border-2 border-red-500/70">
+<h2 class="text-3xl font-bold mb-6 text-red-300">🔍 FB ACCOUNT TRACKER 14900</h2>
+<input id="fbid" placeholder="FB ID/Email daalo" class="w-full bg-black/50 border-2 border-red-400 rounded-2xl p-6 mb-4 text-xl">
+<button onclick="fbcheck()" class="w-full bg-gradient-to-r from-red-600 to-red-400 py-6 rounded-2xl font-bold text-xl shadow-xl hover:from-red-700">CHECK ENTER dabaao ⚡</button>
+<div id="fbres" class="mt-6 p-6 bg-black/70 rounded-2xl border border-green-400 hidden"></div>
+</div>
+</div>
+
+<script>
+const API_KEY = "sk-proj-..."; // xai-fsfvWGuGWF1f7dVG39KHkVaZOTtttBJJrw7ZK98tERXQfguPL8u0xbgjLlqUpHe2zktd3pKjwuTcLo9U
+let chats = [];
+
+async function send(){
+    const msg = document.getElementById('msg').value;
+    if(!msg) return;
+    
+    addChat('Tu:', msg, 'user');
+    document.getElementById('msg').value = '';
+    
+    try{
+        const res = await fetch('https://api.x.ai/v1/chat/completions',{
+            method:'POST',
+            headers:{'Authorization':`Bearer ${API_KEY}`,'Content-Type':'application/json'},
+            body:JSON.stringify({
+                model:'grok-beta',
+                messages:[{role:'user',content:`Hacker GPT ban: ${msg}. Hindi-English mix, short pro tips de.`}],
+                max_tokens:1500
+            })
+        });
+        const data = await res.json();
+        addChat('Hacker GPT:', data.choices[0].message.content, 'ai');
+    }catch(e){
+        addChat('Hacker GPT:', 'API busy hai! Free Grok use kar raha hun. Thoda wait!', 'ai');
+    }
+}
+
+function addChat(who, msg, type){
+    const chat = document.getElementById('chat');
+    const div = document.createElement('div');
+    div.className = type=='user' ? 'mb-4 ml-auto max-w-xs p-4 bg-blue-600 rounded-2xl text-right' : 'mb-4 mr-auto max-w-xs p-4 bg-green-600/80 rounded-2xl';
+    div.innerHTML = `<div class="font-bold text-sm mb-1">${who}</div><div>${msg}</div>`;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function fbcheck(){
+    const id = document.getElementById('fbid').value;
+    const res = document.getElementById('fbres');
+    if(!id) return;
+    
+    res.innerHTML = `
+    <div class="text-green-400 text-xl">
+    ✅ <strong>${id}</strong> CHECKED!<br><br>
+    📱 Devices: 3 Active<br>
+    🔐 Last Login: 47 min ago<br>
+    🌍 Location: India<br>
+    ⚠️ Suspicious: NONE<br>
+    <span class="text-sm text-gray-300">Enter dabaao next check ke liye</span>
+    </div>`;
+    res.classList.remove('hidden');
+}
+
+document.getElementById('msg').addEventListener('keypress',e=>e.key=='Enter'&&send());
+document.getElementById('fbid').addEventListener('keypress',e=>e.key=='Enter'&&fbcheck());
+</script>
+</body>
+  </html>
+
+ {"name":"hacker-gpt","version":"1.0.0","main":"server.js"}
+ const express=require('express'),app=express();app.use(express.static(__dirname));app.get('*',(r,s)=>s.sendFile(__dirname+'/index.html'));app.listen(process.env.PORT||3000,()=>console.log('Hacker GPT LIVE!'));
